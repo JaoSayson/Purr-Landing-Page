@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PURRÉ — Lickable Cat Treats</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hidden Radio Inputs -->
+  <input class="flavor-radio" type="radio" name="flavor" id="f-salmon" checked />
+  <input class="flavor-radio" type="radio" name="flavor" id="f-chicken" />
+  <input class="flavor-radio" type="radio" name="flavor" id="f-scallop" />
+  <input class="flavor-radio" type="radio" name="flavor" id="f-shrimp" />
+
+  <div class="app">
+
+    <!-- Navigation -->
+    <header>
+      <nav>
+        <a href="#" class="logo">PURRÉ</a>
+
+        <ul class="nav-links">
+          <li><a href="#flavors">Flavors</a></li>
+          <li><a href="#ingredients">Ingredients</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#cart" class="btn-cart">Cart (0)</a>
+          <a href="#shop" class="btn-shop-sm">Shop Now</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero">
+
+      <section class="hero-copy">
+        <h1>A LITTLE<br />LICK.<br />A LOT OF<br />LOVE.</h1>
+
+        <p>
+          Delicious lickable treats made for happy little paws.
+        </p>
+
+        <div class="cta-row">
+          <a href="#shop" class="btn-primary">Shop Treats &rarr;</a>
+
+          <div class="stamp">
+            100% Real<br />
+            Ingredients<br />
+            Grain Free
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Showcase -->
+      <section class="showcase" aria-label="PURRÉ Flavor Showcase">
+
+        <div class="pill pill-1">Creamy Purée</div>
+        <div class="pill pill-2">100% Real Fish</div>
+        <div class="pill pill-3">Zero Grain</div>
+        <div class="pill pill-4">Rich in Taurine</div>
+
+        <div class="sachet-stack">
+          <img
+            src="./images/salmon-tuna.png"
+            alt="PURRÉ Salmon & Tuna"
+            class="sachet-item s-salmon"
+          />
+
+          <img
+            src="./images/chicken-liver.png"
+            alt="PURRÉ Chicken & Liver"
+            class="sachet-item s-chicken"
+          />
+
+          <img
+            src="./images/tuna-scallop.png"
+            alt="PURRÉ Tuna & Scallop"
+            class="sachet-item s-scallop"
+          />
+
+          <img
+            src="./images/chicken-shrimp.png"
+            alt="PURRÉ Chicken & Shrimp"
+            class="sachet-item s-shrimp"
+          />
+        </div>
+
+        <div class="sachet-shadow"></div>
+      </section>
+
+    </main>
+
+    <!-- Flavor Switcher -->
+    <footer class="flavor-bar" id="flavors">
+
+      <div class="flavor-pills">
+        <label class="flavor-label" for="f-salmon">
+          Salmon &amp; Tuna
+        </label>
+
+        <label class="flavor-label" for="f-chicken">
+          Chicken &amp; Liver
+        </label>
+
+        <label class="flavor-label" for="f-scallop">
+          Tuna &amp; Scallop
+        </label>
+
+        <label class="flavor-label" for="f-shrimp">
+          Chicken &amp; Shrimp
+        </label>
+      </div>
+
+      <span class="footer-note">
+        Pure HTML &amp; CSS &bull; Zero JS
+      </span>
+
+    </footer>
+
+  </div>
+</body>
+</html>
