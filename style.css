@@ -21,25 +21,33 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
   color: var(--espresso);
   background: var(--cream);
   min-height: 100vh;
   overflow-x: hidden;
+  overflow-anchor: none;
 }
-
 
 /* =================================
    2. FLAVOR RADIO INPUTS
 ================================= */
 
 .flavor-radio {
-  position: absolute;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
   opacity: 0;
   pointer-events: none;
 }
-
 
 /* =================================
    3. DYNAMIC FLAVOR THEMES
@@ -77,7 +85,6 @@ body {
   --bg-3: #f4dff8;
 }
 
-
 /* =================================
    4. APP BACKGROUND
 ================================= */
@@ -88,6 +95,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow-anchor: none;
 
   background:
     radial-gradient(circle at 12% 18%, var(--bg-1) 0%, transparent 45%),
@@ -97,7 +105,6 @@ body {
 
   transition: background 0.6s ease;
 }
-
 
 /* =================================
    5. NAVIGATION
@@ -181,7 +188,6 @@ nav {
   background: var(--accent-dark);
   transform: translateY(-2px);
 }
-
 
 /* =================================
    6. HERO SECTION
@@ -270,7 +276,6 @@ nav {
   background: rgba(255, 255, 255, 0.72);
 }
 
-
 /* =================================
    7. PRODUCT SHOWCASE
 ================================= */
@@ -278,12 +283,15 @@ nav {
 .showcase {
   position: relative;
   height: 460px;
+  min-height: 460px;
 
   display: grid;
   place-items: center;
 
   perspective: 1200px;
   transform-style: preserve-3d;
+  overflow: hidden;
+  overflow-anchor: none;
 }
 
 .sachet-stack {
@@ -314,7 +322,6 @@ nav {
   pointer-events: none;
 }
 
-
 /* =================================
    8. CSS-ONLY PRODUCT SWITCHING
 ================================= */
@@ -326,7 +333,6 @@ nav {
   opacity: 1;
   transform: scale(1) rotateZ(0deg) translateY(0);
 }
-
 
 /* =================================
    9. PRODUCT 3D HOVER EFFECT
@@ -344,7 +350,6 @@ nav {
 
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 
 /* =================================
    10. PRODUCT SHADOW
@@ -370,7 +375,6 @@ nav {
   filter: blur(8px);
   animation: floatShadow 5.2s ease-in-out infinite;
 }
-
 
 /* =================================
    11. FLOATING ANIMATIONS
@@ -407,7 +411,6 @@ nav {
     opacity: 0.42;
   }
 }
-
 
 /* =================================
    12. FLOATING BADGES
@@ -464,7 +467,6 @@ nav {
   }
 }
 
-
 /* =================================
    13. FLAVOR SWITCHER
 ================================= */
@@ -509,7 +511,6 @@ nav {
   transform: translateY(-2px);
 }
 
-
 /* Active Flavor Highlight */
 
 #f-salmon:checked ~ .app label[for="f-salmon"],
@@ -527,7 +528,6 @@ nav {
   font-weight: 700;
   color: var(--muted);
 }
-
 
 /* =================================
    14. RESPONSIVE DESIGN
@@ -554,10 +554,97 @@ nav {
 
   .showcase {
     height: 320px;
+    min-height: 320px;
   }
 
   .flavor-bar {
     justify-content: center;
   }
+}
 
+/* =================================
+   15. MOBILE OPTIMIZATION
+================================= */
+
+@media (max-width: 600px) {
+
+  header {
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+
+  nav {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .hero {
+    padding: 28px 18px 10px;
+    gap: 10px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .hero-copy p {
+    font-size: 1rem;
+  }
+
+  .showcase {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .sachet-stack {
+    width: 100%;
+    height: 190px;
+  }
+
+  .pill {
+    font-size: 0.7rem;
+    padding: 7px 11px;
+  }
+
+  .flavor-bar {
+    padding: 10px 16px 28px;
+    gap: 16px;
+  }
+
+  .flavor-pills {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .flavor-label {
+    font-size: 0.78rem;
+    padding: 9px 13px;
+  }
+
+  .footer-note {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* =================================
+   16. REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sachet-stack,
+  .sachet-shadow,
+  .pill {
+    animation: none;
+  }
+
+  .sachet-item,
+  .app,
+  .flavor-label {
+    transition: none;
+  }
 }
