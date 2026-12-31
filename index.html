@@ -1,22 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>PURRÉ — Lickable Cat Treats</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
+
 <body>
 
-  <!-- Hidden Radio Inputs -->
+  <!-- FLAVOR RADIO INPUTS -->
   <input class="flavor-radio" type="radio" name="flavor" id="f-salmon" checked />
   <input class="flavor-radio" type="radio" name="flavor" id="f-chicken" />
   <input class="flavor-radio" type="radio" name="flavor" id="f-scallop" />
@@ -24,10 +28,25 @@
 
   <div class="app">
 
-    <!-- Navigation -->
-    <header>
+    <!-- NAVIGATION -->
+    <header id="top">
       <nav>
-        <a href="#" class="logo">PURRÉ</a>
+
+        <a href="./index.html" class="logo">PURRÉ</a>
+
+        <input
+          type="checkbox"
+          id="menu-toggle"
+          class="menu-toggle-checkbox"
+        />
+
+        <label
+          for="menu-toggle"
+          class="menu-toggle"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+        </label>
 
         <ul class="nav-links">
           <li><a href="#flavors">Flavors</a></li>
@@ -37,97 +56,483 @@
         </ul>
 
         <div class="nav-actions">
-          <a href="#cart" class="btn-cart">Cart (0)</a>
-          <a href="#shop" class="btn-shop-sm">Shop Now</a>
+          <a href="./cart.html" class="btn-cart">
+            Cart (<span id="cartCount">0</span>)
+          </a>
+
+          <a href="./shop.html" class="btn-shop-sm">Shop Now</a>
         </div>
+
       </nav>
     </header>
 
-    <!-- Hero Section -->
-    <main class="hero">
+    <!-- HERO SECTION -->
+    <main>
 
-      <section class="hero-copy">
-        <h1>A LITTLE<br />LICK.<br />A LOT OF<br />LOVE.</h1>
+      <section class="hero">
 
-        <p>
-          Delicious lickable treats made for happy little paws.
-        </p>
+        <div class="hero-copy">
 
-        <div class="cta-row">
-          <a href="#shop" class="btn-primary">Shop Treats &rarr;</a>
+          <h1>
+            A LITTLE<br />
+            LICK.<br />
+            A LOT OF<br />
+            LOVE.
+          </h1>
 
-          <div class="stamp">
-            100% Real<br />
-            Ingredients<br />
-            Grain Free
+          <p>
+            Delicious lickable treats made for happy little paws.
+          </p>
+
+          <div class="cta-row">
+
+            <a href="#flavors" class="btn-primary">
+              Shop Treats &rarr;
+            </a>
+
+            <div class="stamp">
+              100% Real<br />
+              Ingredients<br />
+              Grain Free
+            </div>
+
           </div>
+
         </div>
+
+        <!-- PRODUCT SHOWCASE -->
+        <div class="showcase" aria-label="PURRÉ Flavor Showcase">
+
+          <div class="pill pill-1">Creamy Purée</div>
+          <div class="pill pill-2">100% Real Fish</div>
+
+          <div class="sachet-stack">
+
+            <img
+              src="./images/salmon-tuna.png"
+              alt="PURRÉ Salmon and Tuna"
+              class="sachet-item s-salmon"
+            />
+
+            <img
+              src="./images/chicken-liver.png"
+              alt="PURRÉ Chicken and Liver"
+              class="sachet-item s-chicken"
+            />
+
+            <img
+              src="./images/tuna-scallop.png"
+              alt="PURRÉ Tuna and Scallop"
+              class="sachet-item s-scallop"
+            />
+
+            <img
+              src="./images/chicken-shrimp.png"
+              alt="PURRÉ Chicken and Shrimp"
+              class="sachet-item s-shrimp"
+            />
+
+          </div>
+
+          <div class="sachet-shadow"></div>
+
+          <div class="feature-row">
+
+            <span class="feature-pill">Zero Grain</span>
+
+            <img
+              class="feature-cat"
+              src="./images/iring.png"
+              alt="Cute tabby cat"
+            />
+
+            <span class="feature-pill">Rich in Taurine</span>
+
+          </div>
+
+        </div>
+
       </section>
 
-      <!-- Product Showcase -->
-      <section class="showcase" aria-label="PURRÉ Flavor Showcase">
+      <!-- FLAVORS SECTION -->
+      <section class="flavors-section" id="flavors">
 
-        <div class="pill pill-1">Creamy Purée</div>
-        <div class="pill pill-2">100% Real Fish</div>
-        <div class="pill pill-3">Zero Grain</div>
-        <div class="pill pill-4">Rich in Taurine</div>
+        <div class="section-heading">
 
-        <div class="sachet-stack">
-          <img
-            src="./images/salmon-tuna.png"
-            alt="PURRÉ Salmon & Tuna"
-            class="sachet-item s-salmon"
-          />
+          <span class="eyebrow">A FLAVOR FOR EVERY FELINE</span>
 
-          <img
-            src="./images/chicken-liver.png"
-            alt="PURRÉ Chicken & Liver"
-            class="sachet-item s-chicken"
-          />
+          <h2>Little Licks,<br />Big Flavors.</h2>
 
-          <img
-            src="./images/tuna-scallop.png"
-            alt="PURRÉ Tuna & Scallop"
-            class="sachet-item s-scallop"
-          />
+          <p>
+            Four irresistible flavors made to turn every little
+            lick into a moment of happiness.
+          </p>
 
-          <img
-            src="./images/chicken-shrimp.png"
-            alt="PURRÉ Chicken & Shrimp"
-            class="sachet-item s-shrimp"
-          />
         </div>
 
-        <div class="sachet-shadow"></div>
+        <div class="flavor-pills">
 
-        <div class="cat-badge">
-          <img
-            src="./images/iring.png"
-            alt="Cute tabby cat licking its nose"
-          />
+          <label class="flavor-label" for="f-salmon">
+            Salmon &amp; Tuna
+          </label>
+
+          <label class="flavor-label" for="f-chicken">
+            Chicken &amp; Liver
+          </label>
+
+          <label class="flavor-label" for="f-scallop">
+            Tuna &amp; Scallop
+          </label>
+
+          <label class="flavor-label" for="f-shrimp">
+            Chicken &amp; Shrimp
+          </label>
+
         </div>
+
+        <p class="flavor-note">
+          Pick a flavor and discover your cat's next favorite treat.
+        </p>
+
+      </section>
+
+      <!-- INGREDIENTS SECTION -->
+      <section class="ingredients-section" id="ingredients">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">GOODNESS IN EVERY LICK</span>
+
+          <h2>What's Inside<br />Every Lick?</h2>
+
+          <p>
+            Deliciousness starts with thoughtfully selected
+            ingredients and a creamy texture cats love.
+          </p>
+
+        </div>
+
+        <div class="ingredient-grid">
+
+          <article class="ingredient-card">
+
+            <img
+              src="./images/salmon-tuna.png"
+              alt="Salmon and tuna PURRÉ treat"
+            />
+
+            <div class="ingredient-info">
+              <span class="ingredient-number">01</span>
+
+              <h3>Real Fish</h3>
+
+              <p>
+                A savory seafood-inspired combination
+                for little feline food lovers.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="ingredient-card">
+
+            <img
+              src="./images/chicken-liver.png"
+              alt="Chicken and liver PURRÉ treat"
+            />
+
+            <div class="ingredient-info">
+              <span class="ingredient-number">02</span>
+
+              <h3>Real Ingredients</h3>
+
+              <p>
+                Made with delicious
+                chicken and seafood for a
+                tasty, satisfying treat your cat will love.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="ingredient-card">
+
+            <img
+              src="./images/tuna-scallop.png"
+              alt="Creamy PURRÉ seafood treat"
+            />
+
+            <div class="ingredient-info">
+              <span class="ingredient-number">03</span>
+
+              <h3>Creamy Purée</h3>
+
+              <p>
+                A smooth and creamy texture
+                for easy, enjoyable licking.
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+
+        <div class="ingredient-highlights">
+
+          <div>
+            <span class="highlight-icon">✦</span>
+            <strong>Grain Free</strong>
+            <p>No grains in the recipe.</p>
+          </div>
+
+          <div>
+            <span class="highlight-icon">♡</span>
+            <strong>Real Ingredients</strong>
+            <p>Made with selected ingredients.</p>
+          </div>
+
+          <div>
+            <span class="highlight-icon">✧</span>
+            <strong>Taurine Enriched</strong>
+            <p>With added taurine.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- STORY SECTION -->
+      <section class="story-section" id="story">
+
+        <div class="story-visual">
+
+          <div class="story-image-wrap">
+
+            <img
+              src="./images/iring.png"
+              alt="A happy PURRÉ feline friend"
+            />
+
+          </div>
+
+          <span class="story-bubble bubble-one">
+            Made with love ♡
+          </span>
+
+          <span class="story-bubble bubble-two">
+            Happy little paws!
+          </span>
+
+        </div>
+
+        <div class="story-content">
+
+          <span class="eyebrow">A LITTLE STORY ABOUT LOVE</span>
+
+          <h2>
+            More Than<br />
+            Just a Treat.
+          </h2>
+
+          <p>
+            Every purr tells a story. Every little lick creates
+            a moment worth sharing.
+          </p>
+
+          <p>
+            PURRÉ was imagined from one simple idea:
+            cats deserve more than ordinary treats.
+            They deserve little moments of happiness,
+            delicious flavors, and the love we show
+            through every small gesture.
+          </p>
+
+          <p>
+            That's why we created PURRÉ — a playful take
+            on everyday cat treats designed to make
+            bonding time extra special.
+          </p>
+
+          <h3>
+            Because sometimes, love comes
+            in the smallest packages.
+          </h3>
+
+          <a href="#reviews" class="btn-primary">
+            Meet the Happy Paws &rarr;
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- REVIEWS SECTION -->
+      <section class="reviews-section" id="reviews">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">HAPPY CATS, HAPPY HUMANS</span>
+
+          <h2>
+            Don't Just Take<br />
+            Our Word for It.
+          </h2>
+
+          <p>
+            Little licks, happy reactions, and lots of love.
+            Here's what our fictional PURRÉ customers have to say.
+          </p>
+
+        </div>
+
+        <div class="reviews-grid">
+
+          <article class="review-card">
+
+            <div class="review-stars">★★★★★</div>
+
+            <p class="review-quote">
+              "My cat usually gets picky with treats,
+              but she absolutely loves the Salmon & Tuna flavor!"
+            </p>
+
+            <div class="review-person">
+
+              <div class="review-avatar">M</div>
+
+              <div>
+                <h3>Mia R.</h3>
+                <span>Cat Parent</span>
+              </div>
+
+            </div>
+
+          </article>
+
+          <article class="review-card featured-review">
+
+            <div class="review-stars">★★★★★</div>
+
+            <p class="review-quote">
+              "The creamy texture makes treat time so much
+              easier. My little furball can't get enough!"
+            </p>
+
+            <div class="review-person">
+
+              <div class="review-avatar">D</div>
+
+              <div>
+                <h3>Daniel C.</h3>
+                <span>Cat Parent</span>
+              </div>
+
+            </div>
+
+          </article>
+
+          <article class="review-card">
+
+            <div class="review-stars">★★★★★</div>
+
+            <p class="review-quote">
+              "Chicken & Liver is definitely my cat's favorite.
+              He comes running whenever he sees the pack!"
+            </p>
+
+            <div class="review-person">
+
+              <div class="review-avatar">S</div>
+
+              <div>
+                <h3>Samantha L.</h3>
+                <span>Cat Parent</span>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <p class="demo-disclaimer">
+          *Sample fictional testimonials for website demonstration.
+        </p>
+
+      </section>
+
+      <!-- FINAL CALL TO ACTION -->
+      <section class="final-cta" id="shop">
+
+        <div class="final-cta-content">
+
+          <span class="eyebrow">A LITTLE TREAT GOES A LONG WAY</span>
+
+          <h2>
+            Every Little Lick<br />
+            Deserves a Lot of Love.
+          </h2>
+
+          <p>
+            Make snack time their favorite time.
+          </p>
+
+          <a href="./shop.html" class="btn-primary">
+            Explore PURRÉ Treats &rarr;
+          </a>
+
+        </div>
+
+        <img
+          src="./images/iring.png"
+          alt="PURRÉ happy cat"
+          class="final-cat"
+        />
+
       </section>
 
     </main>
 
-    <!-- Flavor Switcher -->
-    <footer class="flavor-bar" id="flavors">
+    <!-- FOOTER -->
+    <footer class="site-footer">
 
-      <div class="flavor-pills">
-        <label class="flavor-label" for="f-salmon">
-          Salmon &amp; Tuna
-        </label>
+      <a href="./index.html" class="footer-logo">PURRÉ</a>
 
-        <label class="flavor-label" for="f-chicken">
-          Chicken &amp; Liver
-        </label>
+      <p>
+        A little lick. A lot of love.
+      </p>
 
-        <label class="flavor-label" for="f-scallop">
-          Tuna &amp; Scallop
-        </label>
+      <div class="footer-links">
+        <a href="#flavors">Flavors</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#story">Story</a>
+        <a href="#reviews">Reviews</a>
+      </div>
 
-        <label class="flavor-label" for="f-shrimp">
-          Chicken &amp; Shrimp
-        </label>
+      <span class="copyright">
+        &copy; 2026 PURRÉ. Made with love for little paws.
+      </span>
+
+    </footer>
+
+  </div>
+
+  <!-- CART COUNT -->
+  <script>
+    function updateCartCount() {
+      const savedCart = Number(
+        localStorage.getItem("purreCartCount")
+      ) || 0;
+
+      document.querySelectorAll("#cartCount").forEach(element => {
+        element.textContent = savedCart;
+      });
+    }
+
+    updateCartCount();
+
+    window.addEventListener("storage", updateCartCount);
+  </script>
+
 </body>
 </html>
