@@ -1,1 +1,1487 @@
 
+/* =================================
+   1. VARIABLES & RESET
+================================= */
+
+:root {
+  --cream: #fff8ee;
+  --espresso: #261b17;
+  --muted: #5c4b44;
+  --accent: #4c9cb8;
+  --accent-dark: #3b829c;
+  --bg-1: #ffeec9;
+  --bg-2: #d8eef6;
+  --bg-3: #ffdce3;
+  --shadow-hard: 4px 5px 0 var(--espresso);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--espresso);
+  background: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =================================
+   2. FLAVOR RADIO INPUTS
+================================= */
+
+.flavor-radio {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =================================
+   3. DYNAMIC FLAVOR THEMES
+================================= */
+
+#f-salmon:checked ~ .app {
+  --accent: #4c9cb8;
+  --accent-dark: #3b829c;
+  --bg-1: #ffeec9;
+  --bg-2: #d8eef6;
+  --bg-3: #ffdce3;
+}
+
+#f-chicken:checked ~ .app {
+  --accent: #f08a3e;
+  --accent-dark: #d97329;
+  --bg-1: #fff0c2;
+  --bg-2: #ffe0bd;
+  --bg-3: #f9d6c9;
+}
+
+#f-scallop:checked ~ .app {
+  --accent: #9b7bb8;
+  --accent-dark: #8261a1;
+  --bg-1: #fde4ec;
+  --bg-2: #e5d8f7;
+  --bg-3: #fff2cc;
+}
+
+#f-shrimp:checked ~ .app {
+  --accent: #eb7363;
+  --accent-dark: #d45b4b;
+  --bg-1: #ffebd6;
+  --bg-2: #ffd9d2;
+  --bg-3: #f4dff8;
+}
+
+
+/* =================================
+   4. APP BACKGROUND
+================================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 12% 8%, var(--bg-1), transparent 40%),
+    radial-gradient(circle at 88% 18%, var(--bg-2), transparent 45%),
+    radial-gradient(circle at 52% 85%, var(--bg-3), transparent 50%),
+    var(--cream);
+
+  transition: background 0.6s ease;
+}
+
+
+/* =================================
+   5. NAVIGATION
+================================= */
+
+header {
+  position: relative;
+  z-index: 20;
+  max-width: 1280px;
+  width: 100%;
+  margin: 22px auto 0;
+  padding: 0 28px;
+}
+
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 28px;
+
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(38, 27, 23, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(38, 27, 23, 0.06);
+}
+
+.logo,
+.footer-logo {
+  font-family: "Fraunces", serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--espresso);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--espresso);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-cart,
+.btn-shop-sm {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.btn-cart {
+  background: var(--espresso);
+  color: #fff;
+}
+
+.btn-shop-sm {
+  background: var(--accent);
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.btn-shop-sm:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+
+/* HAMBURGER */
+
+.menu-toggle-checkbox {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--espresso);
+  line-height: 1;
+}
+
+.menu-toggle span::before {
+  content: "☰";
+}
+
+
+/* =================================
+   6. HERO SECTION
+================================= */
+
+.hero {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 28px 20px;
+
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-copy h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(3rem, 5.8vw, 5.1rem);
+  line-height: 0.94;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.hero-copy p {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 390px;
+  margin-bottom: 30px;
+}
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  text-decoration: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 16px 34px;
+  border-radius: 999px;
+  border: 2.5px solid var(--espresso);
+  box-shadow: var(--shadow-hard);
+
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 8px 0 var(--espresso);
+}
+
+.stamp {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--espresso);
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+
+/* =================================
+   7. PRODUCT SHOWCASE
+================================= */
+
+.showcase {
+  position: relative;
+  height: 460px;
+  min-height: 460px;
+
+  display: grid;
+  place-items: center;
+
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.sachet-stack {
+  position: relative;
+  width: min(100%, 590px);
+  height: 220px;
+
+  transform-style: preserve-3d;
+  animation: floatSachet 5.2s ease-in-out infinite;
+}
+
+.sachet-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  filter: drop-shadow(0 28px 34px rgba(38, 27, 23, 0.18));
+
+  opacity: 0;
+  transform: scale(0.84) rotateZ(-8deg) translateY(30px);
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+
+  pointer-events: none;
+}
+
+#f-salmon:checked ~ .app .s-salmon,
+#f-chicken:checked ~ .app .s-chicken,
+#f-scallop:checked ~ .app .s-scallop,
+#f-shrimp:checked ~ .app .s-shrimp {
+  opacity: 1;
+  transform: scale(1) rotateZ(0deg) translateY(0);
+}
+
+.showcase:hover .sachet-stack {
+  animation-play-state: paused;
+
+  transform:
+    rotateZ(-8deg)
+    rotateY(-6deg)
+    rotateX(10deg)
+    translateZ(50px)
+    scale(1.04);
+
+  transition: transform 0.55s ease;
+}
+
+.sachet-shadow {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+
+  width: 66%;
+  height: 34px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(38, 27, 23, 0.22),
+    transparent 72%
+  );
+
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: floatShadow 5.2s ease-in-out infinite;
+}
+
+
+/* =================================
+   8. FLOATING ANIMATIONS
+================================= */
+
+@keyframes floatSachet {
+  0%, 100% {
+    transform:
+      rotateZ(-16deg)
+      rotateY(-16deg)
+      rotateX(8deg)
+      translateY(0)
+      translateZ(30px);
+  }
+
+  50% {
+    transform:
+      rotateZ(-14deg)
+      rotateY(-12deg)
+      rotateX(12deg)
+      translateY(-15px)
+      translateZ(45px);
+  }
+}
+
+@keyframes floatShadow {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: translateX(-50%) scale(0.86);
+    opacity: 0.42;
+  }
+}
+
+
+/* =================================
+   9. FLOATING BADGES & CAT
+================================= */
+
+.pill {
+  position: absolute;
+  z-index: 3;
+
+  background: #fff;
+  border: 2.5px solid var(--espresso);
+  box-shadow: 3px 4px 0 var(--espresso);
+
+  padding: 9px 18px;
+  border-radius: 999px;
+
+  font-weight: 800;
+  font-size: 0.88rem;
+  white-space: nowrap;
+
+  animation: floatPill 4.6s ease-in-out infinite;
+}
+
+.pill-1 {
+  top: 8%;
+  right: 12%;
+  animation-delay: 0.2s;
+}
+
+.pill-2 {
+  top: 28%;
+  left: 3%;
+  animation-delay: 0.8s;
+}
+
+.feature-row {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8vw, 18px);
+
+  width: max-content;
+  max-width: 100%;
+  z-index: 4;
+}
+
+.feature-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 16px;
+  border: 2.5px solid var(--espresso);
+  border-radius: 999px;
+
+  background: #fff;
+  box-shadow: 3px 4px 0 var(--espresso);
+  color: var(--espresso);
+
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+
+  animation: floatPill 4.6s ease-in-out infinite;
+}
+
+.feature-pill:last-child {
+  animation-name: floatRightPill;
+  animation-delay: 0.7s;
+}
+
+.feature-cat {
+  display: block;
+  width: 108px;
+  height: 108px;
+  flex: 0 0 108px;
+
+  object-fit: cover;
+
+  border: 2.5px solid var(--espresso);
+  border-radius: 50%;
+
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(38, 27, 23, 0.16);
+
+  animation: floatCat 4.8s ease-in-out infinite;
+}
+
+@keyframes floatPill {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatRightPill {
+  0%, 100% { transform: translateY(-12px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatCat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+
+/* =================================
+   10. SECTION SHARED STYLES
+================================= */
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+
+  color: var(--accent-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-heading h2,
+.story-content h2,
+.final-cta h2 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  margin-bottom: 18px;
+}
+
+.section-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+
+/* =================================
+   11. FLAVORS SECTION
+================================= */
+
+.flavors-section {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 70px 28px 90px;
+  text-align: center;
+}
+
+.flavors-section .section-heading {
+  margin-bottom: 30px;
+}
+
+.flavor-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.flavor-label {
+  cursor: pointer;
+  padding: 12px 20px;
+
+  border-radius: 999px;
+  border: 2px solid var(--espresso);
+  background: rgba(255, 255, 255, 0.85);
+
+  font-weight: 700;
+  font-size: 0.9rem;
+
+  transition:
+    transform 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.2s ease;
+}
+
+.flavor-label:hover {
+  transform: translateY(-3px);
+}
+
+#f-salmon:checked ~ .app label[for="f-salmon"],
+#f-chicken:checked ~ .app label[for="f-chicken"],
+#f-scallop:checked ~ .app label[for="f-scallop"],
+#f-shrimp:checked ~ .app label[for="f-shrimp"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--espresso);
+  transform: translate(-1px, -2px);
+}
+
+.flavor-note {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+
+/* =================================
+   12. INGREDIENTS SECTION
+================================= */
+
+.ingredients-section {
+  padding: 100px 28px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(38, 27, 23, 0.06);
+  border-bottom: 1px solid rgba(38, 27, 23, 0.06);
+}
+
+.ingredient-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ingredient-card {
+  overflow: hidden;
+
+  background: #fff;
+  border: 2px solid rgba(38, 27, 23, 0.12);
+  border-radius: 26px;
+
+  box-shadow: 0 12px 30px rgba(38, 27, 23, 0.06);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ingredient-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px rgba(38, 27, 23, 0.12);
+}
+
+.ingredient-card > img {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: contain;
+  padding: 22px;
+
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.ingredient-info {
+  padding: 24px;
+}
+
+.ingredient-number {
+  display: inline-block;
+  margin-bottom: 10px;
+
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.ingredient-info h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.55rem;
+  margin-bottom: 10px;
+}
+
+.ingredient-info p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.ingredient-highlights {
+  max-width: 1000px;
+  margin: 55px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.ingredient-highlights > div {
+  padding: 20px 12px;
+}
+
+.highlight-icon {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+  font-size: 2rem;
+}
+
+.ingredient-highlights strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 7px;
+}
+
+.ingredient-highlights p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+
+/* =================================
+   13. STORY SECTION
+================================= */
+
+.story-section {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 110px 40px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.story-visual {
+  position: relative;
+  min-height: 450px;
+
+  display: grid;
+  place-items: center;
+}
+
+.story-image-wrap {
+  width: min(100%, 390px);
+  aspect-ratio: 1 / 1.05;
+
+  padding: 14px;
+  border-radius: 48% 48% 38% 38%;
+
+  background: linear-gradient(145deg, var(--bg-1), var(--bg-2));
+  border: 2px solid var(--espresso);
+  box-shadow: 9px 10px 0 var(--espresso);
+
+  transform: rotate(-3deg);
+}
+
+.story-image-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.story-bubble {
+  position: absolute;
+  z-index: 2;
+
+  padding: 12px 18px;
+  background: #fff;
+
+  border: 2px solid var(--espresso);
+  border-radius: 999px;
+  box-shadow: 3px 4px 0 var(--espresso);
+
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.bubble-one {
+  top: 10%;
+  right: 0;
+  transform: rotate(7deg);
+}
+
+.bubble-two {
+  bottom: 10%;
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.story-content h2 {
+  margin-bottom: 24px;
+}
+
+.story-content p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  margin-bottom: 17px;
+}
+
+.story-content h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  margin: 25px 0 28px;
+}
+
+
+/* =================================
+   14. REVIEWS SECTION
+================================= */
+
+.reviews-section {
+  padding: 100px 28px;
+
+  background: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(38, 27, 23, 0.06);
+}
+
+.reviews-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 275px;
+  padding: 30px;
+
+  background: #fff;
+  border: 2px solid var(--espresso);
+  border-radius: 25px;
+  box-shadow: 4px 5px 0 var(--espresso);
+
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+}
+
+.featured-review {
+  background: linear-gradient(145deg, var(--bg-1), var(--bg-2));
+}
+
+.review-stars {
+  color: #e9a52e;
+  font-size: 1.25rem;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.review-quote {
+  flex: 1;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.review-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-avatar {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.review-person h3 {
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.review-person span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.demo-disclaimer {
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
+/* =================================
+   15. FINAL CTA
+================================= */
+
+.final-cta {
+  position: relative;
+  max-width: 1120px;
+  width: calc(100% - 56px);
+  margin: 90px auto;
+
+  min-height: 370px;
+  padding: 65px 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    var(--bg-1),
+    var(--bg-2),
+    var(--bg-3)
+  );
+
+  border: 2px solid var(--espresso);
+  border-radius: 35px;
+  box-shadow: 7px 8px 0 var(--espresso);
+}
+
+.final-cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.final-cta h2 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.final-cta p {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.final-cat {
+  width: 210px;
+  height: 210px;
+  flex-shrink: 0;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  border: 4px solid #fff;
+  box-shadow: 0 10px 25px rgba(38, 27, 23, 0.15);
+
+  transform: rotate(5deg);
+}
+
+
+/* =================================
+   16. FOOTER
+================================= */
+
+.site-footer {
+  padding: 55px 28px 30px;
+  text-align: center;
+
+  background: var(--espresso);
+  color: #fff;
+}
+
+.footer-logo {
+  display: inline-block;
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.site-footer > p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.copyright {
+  display: block;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+}
+
+
+/* =================================
+   17. TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 960px) {
+
+  nav {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+    order: 2;
+  }
+
+  .nav-actions {
+    order: 3;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+
+    border: 2px solid rgba(38, 27, 23, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(38, 27, 23, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-8px);
+    transition: 0.25s ease;
+
+    z-index: 30;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 16px;
+  }
+
+  .menu-toggle-checkbox:checked ~ .nav-links {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .menu-toggle-checkbox:checked + .menu-toggle span::before {
+    content: "✕";
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-copy p {
+    margin-inline: auto;
+  }
+
+  .cta-row {
+    justify-content: center;
+  }
+
+  .showcase {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .feature-cat {
+    width: 88px;
+    height: 88px;
+    flex-basis: 88px;
+  }
+
+  .feature-row {
+    bottom: 2%;
+  }
+
+  .ingredient-grid {
+    gap: 16px;
+  }
+
+  .ingredient-card > img {
+    height: 180px;
+  }
+
+  .story-section {
+    gap: 40px;
+    padding-inline: 28px;
+  }
+
+  .story-visual {
+    min-height: 350px;
+  }
+
+  .reviews-grid {
+    gap: 14px;
+  }
+
+  .review-card {
+    padding: 22px;
+  }
+}
+
+
+/* =================================
+   18. MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+  header {
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+
+  nav {
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 24px;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .btn-cart {
+    font-size: 0.75rem;
+    padding: 9px 12px;
+  }
+
+  .btn-shop-sm {
+    font-size: 0.75rem;
+    padding: 9px 12px;
+  }
+
+  .menu-toggle {
+    font-size: 1.5rem;
+  }
+
+  .hero {
+    padding: 28px 18px 10px;
+    gap: 10px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .hero-copy p {
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    font-size: 0.92rem;
+    padding: 14px 24px;
+  }
+
+  .stamp {
+    width: 76px;
+    height: 76px;
+    font-size: 0.58rem;
+  }
+
+  .showcase {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .sachet-stack {
+    width: 100%;
+    height: 190px;
+  }
+
+  .pill {
+    font-size: 0.7rem;
+    padding: 7px 11px;
+  }
+
+  .feature-cat {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+
+  .feature-row {
+    gap: 7px;
+    bottom: 1%;
+  }
+
+  .feature-pill {
+    padding: 7px 10px;
+    font-size: 0.68rem;
+  }
+
+  /* FLAVORS */
+
+  .flavors-section {
+    padding: 65px 16px 75px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2,
+  .story-content h2 {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+
+  .section-heading p {
+    font-size: 0.9rem;
+  }
+
+  .flavor-pills {
+    gap: 10px;
+  }
+
+  .flavor-label {
+    font-size: 0.78rem;
+    padding: 9px 13px;
+  }
+
+  /* INGREDIENTS */
+
+  .ingredients-section {
+    padding: 75px 18px;
+  }
+
+  .ingredient-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 22px;
+  }
+
+  .ingredient-card > img {
+    height: 220px;
+  }
+
+  .ingredient-info {
+    padding: 22px;
+  }
+
+  .ingredient-highlights {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 30px;
+  }
+
+  .ingredient-highlights > div {
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 16px;
+  }
+
+  /* STORY */
+
+  .story-section {
+    grid-template-columns: 1fr;
+    padding: 75px 22px;
+    gap: 35px;
+  }
+
+  .story-visual {
+    min-height: 310px;
+  }
+
+  .story-image-wrap {
+    width: min(78%, 290px);
+  }
+
+  .bubble-one {
+    right: 0;
+    top: 5%;
+  }
+
+  .bubble-two {
+    left: 0;
+    bottom: 5%;
+  }
+
+  .story-content {
+    text-align: center;
+  }
+
+  .story-content p {
+    font-size: 0.9rem;
+  }
+
+  .story-content .btn-primary {
+    margin-top: 5px;
+  }
+
+  /* REVIEWS */
+
+  .reviews-section {
+    padding: 75px 18px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 20px;
+  }
+
+  .review-card {
+    min-height: 240px;
+    padding: 25px;
+  }
+
+  /* FINAL CTA */
+
+  .final-cta {
+    width: calc(100% - 36px);
+    margin: 65px auto;
+    padding: 42px 22px;
+
+    flex-direction: column;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .final-cta h2 {
+    font-size: 2.6rem;
+  }
+
+  .final-cat {
+    width: 145px;
+    height: 145px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 45px 18px 25px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+}
+
+
+/* =================================
+   19. SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  nav {
+    padding: 11px 12px;
+    gap: 7px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .btn-cart,
+  .btn-shop-sm {
+    font-size: 0.68rem;
+    padding: 8px 9px;
+  }
+
+  .menu-toggle {
+    font-size: 1.3rem;
+  }
+
+  .feature-pill {
+    font-size: 0.61rem;
+    padding: 7px 8px;
+  }
+
+  .feature-cat {
+    width: 66px;
+    height: 66px;
+    flex-basis: 66px;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.7rem;
+  }
+}
+
+
+/* =================================
+   20. REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+  
