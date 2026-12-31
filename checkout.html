@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PURRÉ — Checkout</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/checkout.css">
+</head>
+
+<body>
+
+  <header class="checkout-header">
+    <a href="index.html" class="logo">PURRÉ<span>♡</span></a>
+
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Back to Cart</a>
+    </nav>
+  </header>
+
+  <main class="checkout-container">
+
+    <div class="checkout-heading">
+      <p class="eyebrow">ALMOST YOURS</p>
+      <h1>Checkout</h1>
+      <p>Complete your details to place your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+      <!-- CUSTOMER FORM -->
+      <section class="checkout-form-section">
+
+        <form id="checkoutForm">
+
+          <div class="form-section">
+            <h2>01. Contact Information</h2>
+
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+              >
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="09XXXXXXXXX"
+                  pattern="09[0-9]{9}"
+                  maxlength="11"
+                  required
+                >
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>02. Delivery Address</h2>
+
+            <div class="form-group">
+              <label for="address">House No. / Street / Barangay</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                placeholder="House number, street, barangay"
+                required
+              >
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="city">City / Municipality</label>
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  placeholder="City or Municipality"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="province">Province</label>
+                <input
+                  type="text"
+                  id="province"
+                  name="province"
+                  placeholder="Province"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="postalCode">Postal Code</label>
+              <input
+                type="text"
+                id="postalCode"
+                name="postalCode"
+                placeholder="Postal code"
+                pattern="[0-9]{4}"
+                maxlength="4"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Delivery Notes (Optional)</label>
+              <textarea
+                id="notes"
+                name="notes"
+                placeholder="Landmark or additional instructions"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2>03. Payment Method</h2>
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                value="Cash on Delivery"
+                checked
+              >
+
+              <span>
+                <strong>Cash on Delivery</strong>
+                <small>Pay when your order arrives.</small>
+              </span>
+
+              <span class="payment-icon">₱</span>
+            </label>
+
+            <p class="payment-note">
+              This is a frontend demonstration. No actual payment will be processed.
+            </p>
+          </div>
+
+          <button type="submit" class="place-order-btn">
+            Place Order →
+          </button>
+
+          <p class="secure-note">
+            ♡ Thank you for choosing PURRÉ.
+          </p>
+
+        </form>
+      </section>
+
+      <!-- ORDER SUMMARY -->
+      <aside class="order-summary">
+
+        <h2>Your Order</h2>
+
+        <div id="checkoutItems" class="checkout-items"></div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₱0.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong id="shipping">FREE</strong>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="total">₱0.00</strong>
+        </div>
+
+        <a href="shop.html" class="continue-shopping">
+          Continue Shopping
+        </a>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="success-overlay" id="successOverlay">
+
+    <div class="success-card">
+      <div class="success-icon">♡</div>
+
+      <p class="eyebrow">ORDER RECEIVED</p>
+
+      <h2>Thank You!</h2>
+
+      <p>
+        Your PURRÉ order has been placed successfully.
+      </p>
+
+      <p class="order-reference">
+        Order ID: <strong id="orderReference"></strong>
+      </p>
+
+      <a href="shop.html" class="success-btn">
+        Continue Shopping
+      </a>
+    </div>
+
+  </div>
+
+  <footer class="checkout-footer">
+    <p>© 2026 PURRÉ. Made with love for your feline friends ♡</p>
+  </footer>
+
+  <script src="./js/checkout.js"></script>
+
+</body>
+</html>

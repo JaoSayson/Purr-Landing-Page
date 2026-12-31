@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | PURRÉ</title>
+  <link rel="stylesheet" href="./css/cart.css">
+</head>
+<body>
+
+  <header class="cart-header">
+    <a href="./index.html" class="logo">PURRÉ<span>.</span></a>
+
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./shop.html">Shop</a>
+      <a href="./cart.html" class="active">Cart</a>
+    </nav>
+
+    <a href="./shop.html" class="continue-link">Continue Shopping</a>
+  </header>
+
+  <main class="cart-container">
+
+    <div class="cart-heading">
+      <span class="eyebrow">YOUR PURRÉ PICKS</span>
+      <h1>Your Shopping Cart<span>.</span></h1>
+      <p>Everything your furry friend is about to love.</p>
+    </div>
+
+    <div class="cart-layout">
+
+      <section class="cart-products">
+        <div class="cart-products-heading">
+          <h2>Cart Items</h2>
+          <span id="itemCount">0 items</span>
+        </div>
+
+        <div id="cartItems" hidden>
+          <!-- Products will be displayed here by cart.js -->
+        </div>
+
+        <div class="empty-cart" id="emptyCart">
+          <div class="empty-icon">🛒</div>
+          <h2>Your cart is waiting!</h2>
+          <p>You haven't added anything for your furry friend yet.</p>
+          <a href="./shop.html" class="shop-button">Explore Products</a>
+        </div>
+      </section>
+
+      <aside class="order-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₱0.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong id="shipping">₱0.00</strong>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="total">₱0.00</strong>
+        </div>
+
+        <button type="button" class="checkout-button" id="checkoutButton">
+          Proceed to Checkout →
+        </button>
+
+        <p class="summary-note">♡ Made with love for your little companion.</p>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="cart-footer">
+    <a href="./index.html" class="logo">PURRÉ<span>.</span></a>
+    <p>Made with love for your little companions.</p>
+    <span>© 2026 PURRÉ. All rights reserved.</span>
+  </footer>
+
+  <script src="./js/cart.js"></script>
+</body>
+</html>
